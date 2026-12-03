@@ -64,3 +64,7 @@ I am always open to discussing data analytics, new opportunities, and how data c
 ---
 > *Thank you for visiting my portfolio! All projects are regularly updated with new case studies and dashboards.*
 
+---
+
+<img width="1067" height="956" alt="портф" src="https://github.com/user-attachments/assets/cc468cfc-6f70-4fbd-9aee-96d8c9d5610e" />
+
