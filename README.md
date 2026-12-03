@@ -57,7 +57,7 @@ A dashboard built in Redash (Karpov.courses project). Each chart is powered by S
 
 I am always open to discussing data analytics, new opportunities, and how data can drive business growth.
 
-- 📧 **Email:** [darina-geo@yandex.ru](mailto:darina-geo@yandex.ru)
+- 📧 **Email:** [darina.geo88@gmail.com](mailto:darina.geo88@gmail.com)
 - 💬 **Telegram:** [@darina_geo](https://t.me/darina_geo)
 - 💻 **GitHub:** [darina6688](https://github.com/darina6688)
 
