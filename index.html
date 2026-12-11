@@ -1,41 +1,31 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Дарина | Аналитика & Дашборды</title>
+  <title>Darina | Analytics & Dashboards</title>
   <style>
     :root {
-  --primary: #00416a;          
-  --primary-light: #1a6aa9;   
-  --dark: #1e293b;
-  --gray: #647486;
-  --light: #f8fafc;
-  --card-bg: #ffffff;
-  --border: #e2e8f0;
-  --shadow: rgba(0, 0, 0, 0.05);
-
-}
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+      --primary: #00416a;
+      --primary-light: #1a6aa9;
+      --dark: #1e293b;
+      --gray: #647486;
+      --light: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --shadow: rgba(0, 0, 0, 0.05);
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.;
+      line-height: 1.6;
       color: var(--dark);
       background-color: var(--light);
     }
 
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
 
     header {
       background: var(--card-bg);
@@ -50,7 +40,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 1.2rem 0;
- }
+    }
 
     .logo {
       font-weight: 700;
@@ -59,10 +49,7 @@
       text-decoration: none;
     }
 
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-    }
+    .nav-links { display: flex; gap: 1.8rem; }
 
     .nav-links a {
       text-decoration: none;
@@ -70,57 +57,24 @@
       font-weight: 500;
       transition: color 0.3s;
     }
+    .nav-links a:hover { color: var(--primary); }
 
-    .nav-links a:hover {
-      color: var(--primary);
-    }
+    section { padding: 5rem 0; }
 
-    section {
-      padding: 5rem 0;
-    }
+    h1, h2, h3 { font-weight: 700; margin-bottom: 1rem; }
+    h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.2rem); color: var(--dark); position: relative; }
 
-    h1, h2, h3 {
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(2.5rem, 5vw, 3.5rem);
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 4vw, 2.2rem);
-      color: var(--dark);
-      position: relative;
-    }
-
-
-    p {
-      color: var(--gray);
-      margin-bottom: 1.2rem;
-    }
-
-   #about p {
-      margin-bottom: 1rem;
-      line-height: 1.4;
-      font-size: 1rem;
-    }
+    p { color: var(--gray); margin-bottom: 1.2rem; }
+    #about p { margin-bottom: 1rem; line-height: 1.4; font-size: 1rem; }
 
     .hero {
       text-align: center;
       padding: 6rem 0;
       background: linear-gradient(15deg, #f0f9ff 0%, #e0f2fe 100%);
     }
-
-    .hero h1 {
-      color: var(--dark);
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: 1.5rem auto;
-      font-size: 1.1rem;
-    }
+    .hero h1 { color: var(--dark); }
+    .hero p { max-width: 600px; margin: 1.5rem auto; font-size: 1.1rem; }
 
     .btn {
       display: inline-block;
@@ -132,14 +86,8 @@
       font-weight: 600;
       transition: background 0.3s;
     }
-
-    .btn + .btn {
-        margin-left: 24px;
-    }
-
-    .btn:hover {
-      background: var(--primary-light);
-    }
+    .btn + .btn { margin-left: 24px; }
+    .btn:hover { background: var(--primary-light); }
 
     .projects-grid {
       display: grid;
@@ -154,7 +102,6 @@
       box-shadow: 0 4px 12px var(--shadow);
       transition: transform 0.3s, box-shadow 0.3s;
     }
-
     .project-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
@@ -162,30 +109,18 @@
 
     .project-img {
       height: 200px;
-    background: var(--light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    color: var(--gray);
-  }
-
-    .project-content {
-      padding: 1.5rem;
-    }
-
-    .project-content h3 {
-      margin-bottom: 0.75rem;
-      font-size: 1.25rem;
-    }
-
-    .project-tags {
+      background: var(--light);
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin: 1rem 0;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--gray);
     }
 
+    .project-content { padding: 1.5rem; }
+    .project-content h3 { margin-bottom: 0.75rem; font-size: 1.25rem; }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
     .tag {
       background: #eff6ff;
       color: var(--primary);
@@ -195,13 +130,7 @@
       font-weight: 500;
     }
 
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      margin-top: 2rem;
-    }
-
+    .skills { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 2rem; }
     .skill-item {
       flex: 1 1 200px;
       background: var(--light);
@@ -210,101 +139,56 @@
       text-align: center;
     }
 
-    footer {
-      background: var(--dark);
-      color: white;
-      padding: 3rem 0;
-      margin-top: 4rem;
-    }
+    footer { background: var(--dark); color: white; padding: 3rem 0; margin-top: 4rem; }
+    .footer-content { display: flex; flex-direction: column; align-items: center; }
+    .social-links { display: flex; gap: 1.2rem; margin-top: 1.5rem; }
+    .social-links a { color: white; font-size: 1.4rem; transition: opacity 0.3s; }
+    .social-links a:hover { opacity: 0.7; }
 
-    .footer-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .social-links {
-      display: flex;
-      gap: 1.2rem;
-      margin-top: 1.5rem;
-    }
-
-    .social-links a {
-      color: white;
-      font-size: 1.4rem;
-      transition: opacity 0.3s;
-    }
-
-    .social-links a:hover {
-      opacity: 0.7;
-    }
-
-    /* Language switcher */
+    /* ===== Language switcher (inside nav) ===== */
     .lang-switch {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 1000;
-      background: white;
-      padding: 6px 10px;
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
       border-radius: 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-      font-size: 14px;
     }
-
     .lang-switch a {
       text-decoration: none;
-      color: #666;
-      font-weight: bold;
-      padding: 4px 8px;
-      border-radius: 12px;
-      transition: all 0.3s;
+      color: #64748b;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 16px;
+      transition: all 0.25s;
     }
-
-    .lang-switch a.active {
-      background: #00416a;
-      color: white;
-    }
-
-    .lang-switch a:hover:not(.active) {
-      color: #00416a;
-    }
+    .lang-switch a.active { background: var(--primary); color: #fff; }
+    .lang-switch a:hover:not(.active) { color: var(--primary); }
 
     @media (max-width: 768px) {
-      .nav-links {
-        flex-direction: column;
-        gap: 0.8rem;
-      }
-      .hero {
-        padding: 4rem 0;
-      }
-      section {
-        padding: 3rem 0;
-      }
-      .lang-switch {
-        top: 10px;
-        right: 10px;
-      }
+      nav { flex-wrap: wrap; gap: 1rem; }
+      .nav-links { flex-direction: column; gap: 0.8rem; }
+      .hero { padding: 4rem 0; }
+      section { padding: 3rem 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Language switcher -->
-  <div class="lang-switch">
-    <a href="#" class="active">RU</a>
-    <a href="index-en.html">EN</a>
-  </div>
-
   <header>
     <div class="container">
       <nav>
-        <a href="#" class="logo">Аnalytical projects<span style="color:var(--primary)"></span></a>
+        <a href="#" class="logo">Analytical projects</a>
         <div class="nav-links">
-          <a href="#about">О себе</a>
-          <a href="#projects">Проекты</a>
-          <a href="#skills">Навыки</a>
-          <a href="#contact">Контакты</a>
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <!-- Language switcher inside nav -->
+        <div class="lang-switch">
+          <a href="index-en.html">RU</a>
+          <a href="#" class="active">EN</a>
         </div>
       </nav>
     </div>
@@ -312,240 +196,173 @@
 
   <section class="hero">
     <div class="container">
-      <h1>Добро пожаловать!</h1>
-      <p> </p>
-      <h2>Меня зовут <span style="color: var(--primary);">Дарина</span>, я - аналитик данных.</h2>
-      <p>Создаю дашборды, в которых цифры рассказывают истории.</p>
-      <p>Помогаю бизнесу принимать стратегические решения.</p>
-      <p>   </p>
-      <a href="#projects" class="btn">Посмотреть проекты</a>
+      <h1>Welcome!</h1>
+      <h2>Hi, I'm <span style="color: var(--primary);">Darina</span>, a Data Analyst.</h2>
+      <p>I build dashboards where numbers tell stories.</p>
+      <p>I help businesses make strategic decisions.</p>
+      <a href="#projects" class="btn">View projects</a>
     </div>
   </section>
 
   <section id="about">
     <div class="container">
-      <h2>О себе:</h2>
-      <p> </p>
-      <p>Аналитик данных с более чем 5-летним опытом в научных, логистических и коммерческих проектах. Мои решения помогают бизнесу видеть данные, понимать их и принимать обоснованные решения.</p>
-      <p>Специализируюсь на проектировании и автоматизации ETL-процессов, разработке ключевых метрик и создании интерактивных дашбордов, ориентированных на конкретные бизнес-цели.</p>
-      <p>Провожу анализ данных с помощью Python (Pandas, Seaborn, Numpy, Matplotlib, SciPy, Plotly), SQL, Power BI и Tableau, подбирая инструмент под задачу.</p>
-      <p>Всегда стремлюсь к тому, чтобы визуализация не просто «выглядела красиво», а помогала принимать решения.</p>
+      <h2>About me:</h2>
+      <p>Data Analyst with 5+ years of experience in scientific, logistics, and commercial projects. My solutions help businesses see, understand, and use data to make informed decisions.</p>
+      <p>I specialize in designing and automating ETL pipelines, developing key metrics, and building interactive dashboards focused on real business goals.</p>
+      <p>I work with Python (Pandas, Seaborn, NumPy, Matplotlib, SciPy, Plotly), SQL, Power BI, and Tableau — choosing the right tool for each task.</p>
+      <p>For me, data visualization is not just about making things "look pretty". It is about driving actionable business decisions.</p>
     </div>
   </section>
 
   <section id="projects">
     <div class="container">
-      <h2>Проекты & Дашборды</h2>
-      <p> </p>
+      <h2>Projects & Dashboards</h2>
       <div class="projects-grid">
 
-        <!-- Пример проекта 0 -->
         <div class="project-card">
           <div class="project-img">
-            <img src="images/shipments.JPG" alt="Дашборд по оптимизации бизнес процесса отгрузок">
+            <img src="images/shipments.JPG" alt="Shipping process optimization dashboard">
           </div>
           <div class="project-content">
-            <h3>Оптимизация бизнес-процесса отгрузок</h3>
-            <p>Отчет показывает время отгрузки и дни просрочки по разным периодам, отображены средние и средневзвешенные показатели по суммам партий.</p>
+            <h3>Shipping Process Optimization</h3>
+            <p>The report shows shipping time and overdue days across different periods, with average and weighted-average metrics by shipment value.</p>
             <div class="project-tags">
               <span class="tag">Power BI</span>
               <span class="tag">MS SQL Server</span>
               <span class="tag">DAX</span>
             </div>
-            <a href="images/BPshipments.jpg" target="_blank" class="btn">Посмотреть</a>
+            <a href="images/BPshipments.jpg" target="_blank" class="btn">View</a>
           </div>
         </div>
 
-        <!-- Пример проекта 1 -->
         <div class="project-card">
           <div class="project-img">
-            <img src="images/funnel.JPG" alt="Дашборд по воронкам продаж и сравнение YoY в Power BI">
+            <img src="images/funnel.JPG" alt="Sales funnels and YoY comparison dashboard in Power BI">
           </div>
           <div class="project-content">
-            <h3>Воронки продаж по объектам и сравнение YoY</h3>
-            <p>Отчет показывает распределение по воронкам продаж объектов и их конверсию в сделки, а также сравнение текущего периода с аналогичным предыдущим. </p>
+            <h3>Sales Funnels by Object & YoY Comparison</h3>
+            <p>The report shows how objects are distributed across sales funnels and their conversion into deals, plus a comparison of the current period with the same period last year.</p>
             <div class="project-tags">
               <span class="tag">Power BI</span>
               <span class="tag">MS SQL Server</span>
               <span class="tag">DAX</span>
             </div>
-            <a href="images/воронки продаж.jpg" target="_blank" class="btn">Посмотреть</a>
+            <a href="images/воронки продаж.jpg" target="_blank" class="btn">View</a>
           </div>
         </div>
-        
-        <!-- Пример проекта 2 -->
+
         <div class="project-card">
           <div class="project-img">
-            <img src="images/prev_fd.JPG" alt="Дашборд по динамике первой воронки продаж">
+            <img src="images/prev_fd.JPG" alt="Object transfer metrics dynamics dashboard">
           </div>
           <div class="project-content">
-            <h3>Динамика показателей переносов объектов</h3>
-            <p>В отчете представлена динамика показателей первой воронки продаж (переносов объектов), рассчитаны скользящее среднее, и приводится сравнение показателей YoY и MoM.</p>
+            <h3>Object Transfer Metrics Dynamics</h3>
+            <p>The report tracks the dynamics of the first sales funnel (object transfers), calculates moving averages, and compares YoY and MoM metrics.</p>
             <div class="project-tags">
               <span class="tag">Power BI</span>
               <span class="tag">MS SQL Server</span>
               <span class="tag">Python</span>
             </div>
-            <a href="images/fun_dinam.jpg" target="_blank" class="btn">Дашборд</a> 
-            <a href="https://github.com/darina6688/darina6688.github.io/blob/main/images/funnel_adhoc.ipynb" target="_blank" class="btn">Код Python</a>
+            <a href="images/fun_dinam.jpg" target="_blank" class="btn">Dashboard</a>
+            <a href="https://github.com/darina6688/darina6688.github.io/blob/main/images/funnel_adhoc.ipynb" target="_blank" class="btn">Python code</a>
           </div>
         </div>
-        
-        <!-- Пример проекта 3 -->
+
         <div class="project-card">
           <div class="project-img">
-            <img src="images/integr.JPG" alt="Дашборд по интеграции 1С Битрикс и конверсии в Power BI">
+            <img src="images/integr.JPG" alt="1C-Bitrix integration and lead conversion dashboard in Power BI">
           </div>
           <div class="project-content">
-            <h3>Интеграция 1С Битрикс и конверсия в заявки</h3>
-            <p>Отчет показывает количество расчетов в системе 1С Битрикс и переход (конверсию) в заявки с динамикой по периодам.</p>
+            <h3>1C-Bitrix Integration & Lead Conversion</h3>
+            <p>The report shows the number of calculations in the 1C-Bitrix system and their conversion into leads, with dynamics across periods.</p>
             <div class="project-tags">
               <span class="tag">Power BI</span>
               <span class="tag">DAX</span>
               <span class="tag">SQL</span>
             </div>
-            <a href="images/интеграц.jpg" target="_blank" class="btn">Посмотреть</a>
+            <a href="images/интеграц.jpg" target="_blank" class="btn">View</a>
           </div>
         </div>
-             
-        <!-- Пример проекта 4 -->
+
         <div class="project-card">
           <div class="project-img">
-            <img src="images/sales.JPG" alt="Дашборд по продажам в Power BI">
+            <img src="images/sales.JPG" alt="Sales dashboard in Power BI">
           </div>
           <div class="project-content">
-            <h3>Интерактивный дашборд по продажам</h3>
-            <p>Представлены исторические данные по объемам продаж, динамика в разрезе разных стадий, воронка продаж, а также основные причины закрытия продаж.</p>
+            <h3>Interactive Sales Dashboard</h3>
+            <p>Historical sales volume data, dynamics across different stages, a sales funnel, and the main reasons for deal closures.</p>
             <div class="project-tags">
               <span class="tag">Power BI</span>
               <span class="tag">MS SQL Server</span>
               <span class="tag">DAX</span>
             </div>
-            <a href="images/продажи.jpg" target="_blank" class="btn">Посмотреть</a>
+            <a href="images/продажи.jpg" target="_blank" class="btn">View</a>
           </div>
         </div>
 
-        <!-- Пример проекта 5 -->
         <div class="project-card">
           <div class="project-img">
-            <img src="images/prev_avoc.JPG" alt="Интерактивный дашборд по продажам авокадо в Redash">
+            <img src="images/prev_avoc.JPG" alt="Interactive avocado sales dashboard in Redash">
           </div>
           <div class="project-content">
-            <h3>Продажи авокадо (дашборд Redash)</h3>
-            <p>Дашборд построен в Redash (Karpov.courses), данные к каждому графику получены с помощью SQL-запросов к базе.</p>
-            <p> </p>
+            <h3>Avocado Sales (Redash Dashboard)</h3>
+            <p>A dashboard built in Redash (Karpov.courses project). Each chart is powered by SQL queries against the database.</p>
             <div class="project-tags">
               <span class="tag">Redash</span>
               <span class="tag">PostgreSQL</span>
             </div>
-            <a href="https://redash.lab.karpov.courses/public/dashboards/6HBK4cifXRmab9lIRgTr4GktIkhi1BRi1uUWBO41" target="_blank" class="btn">Посмотреть</a>
+            <a href="https://redash.lab.karpov.courses/public/dashboards/6HBK4cifXRmab9lIRgTr4GktIkhi1BRi1uUWBO41" target="_blank" class="btn">View</a>
           </div>
         </div>
+
       </div>
     </div>
   </section>
 
   <section id="skills" style="padding: 5rem 0; background-color: var(--light);">
-  <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
-    <h2 style="color: var(--dark); font-size: clamp(1.8rem, 4vw, 2.2rem); position: relative; margin-bottom: 2rem;">
-      Навыки</h2>
+    <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
+      <h2 style="color: var(--dark); font-size: clamp(1.8rem, 4vw, 2.2rem); position: relative; margin-bottom: 2rem;">Skills</h2>
 
-    <div class="skills" style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem;">
-      <!-- Блок: Анализ -->
-      <div class="skill-item" style="
-        background: var(--card-bg);
-        border-radius: 8px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        transition: transform 0.3s, box-shadow 0.3s;
-        flex: 1 1 280px;
-        min-width: 250px;
-      ">
-        <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-          📊 Анализ данных
-        </h3>
-        <ul style="list-style: none; padding: 0; margin: 0; color: var(--gray);">
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> SQL (MS SQL Server, PostgreSQL)
-          </li>
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> DAX, MDX, M (Power Query)
-          </li>
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Python: Pandas, NumPy, SciPy
-          </li>
-          <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Статистика, прогнозная аналитика
-          </li>
-        </ul>
-      </div>
+      <div class="skills" style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2rem;">
+        <div class="skill-item" style="background: var(--card-bg); border-radius: 8px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; flex: 1 1 280px; min-width: 250px;">
+          <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">📊 Data Analysis</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; color: var(--gray);">
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> SQL (MS SQL Server, PostgreSQL)</li>
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> DAX, MDX, M (Power Query)</li>
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Python: Pandas, NumPy, SciPy</li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Statistics, predictive analytics</li>
+          </ul>
+        </div>
 
-      <!-- Блок: Визуализация -->
-      <div class="skill-item" style="
-        background: var(--card-bg);
-        border-radius: 8px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        transition: transform 0.3s, box-shadow 0.3s;
-        flex: 1 1 280px;
-        min-width: 250px;
-      ">
-        <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-          📈 Визуализация
-        </h3>
-        <ul style="list-style: none; padding: 0; margin: 0; color: var(--gray);">
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Power BI, Tableau, Redash
-          </li>
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Python: Plotly, Matplotlib, Seaborn
-          </li>
-          <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Создание интерактивных дашбордов
-          </li>
-        </ul>
-      </div>
+        <div class="skill-item" style="background: var(--card-bg); border-radius: 8px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; flex: 1 1 280px; min-width: 250px;">
+          <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">📈 Visualization</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; color: var(--gray);">
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Power BI, Tableau, Redash</li>
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Python: Plotly, Matplotlib, Seaborn</li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Interactive dashboard design</li>
+          </ul>
+        </div>
 
-      <!-- Блок: Инфраструктура & Автоматизация -->
-      <div class="skill-item" style="
-        background: var(--card-bg);
-        border-radius: 8px;
-        padding: 1.5rem;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        transition: transform 0.3s, box-shadow 0.3s;
-        flex: 1 1 280px;
-        min-width: 250px;
-      ">
-        <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
-          ⚙️ Инфраструктура & Автоматизация
-        </h3>
-        <ul style="list-style: none; padding: 0; margin: 0; color: var(--gray);">
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Jupyter Notebook, Git
-          </li>
-          <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Airflow (ETL-процессы)
-          </li>
-          <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
-            <span style="color: var(--primary);">●</span> Автоматизация отчётов
-          </li>
-        </ul>
+        <div class="skill-item" style="background: var(--card-bg); border-radius: 8px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; flex: 1 1 280px; min-width: 250px;">
+          <h3 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">⚙️ Infrastructure & Automation</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; color: var(--gray);">
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Jupyter Notebook, Git</li>
+            <li style="margin-bottom: 0.6rem; display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Airflow (ETL pipelines)</li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><span style="color: var(--primary);">●</span> Report automation</li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
   </section>
 
   <section id="contact">
     <div class="container">
-      <h2>Связаться со мной</h2>
-      <p> </p>
-      <p>Готова обсудить новый проект, сотрудничество или просто ответить на вопросы.</p>
+      <h2>Contact me</h2>
+      <p>I'm always open to discussing new projects, collaboration, or just answering questions.</p>
       <div class="footer-content">
-        <p>📧 E-mail: darina-geo@yandex.ru</p>
+        <p>📧 E-mail: darina.geo88@gmail.com</p>
         <p>🔗 Telegram: @darina_geo</p>
-        <p>💻 <a href="https://github.com/darina6688" target="_blank"> GitHub </a></p>
-        <div class="social-links">
-        </div>
+        <p>💻 <a href="https://github.com/darina6688" target="_blank">GitHub</a></p>
       </div>
     </div>
   </section>
@@ -553,7 +370,7 @@
   <footer>
     <div class="container">
       <div class="footer-content">
-        <p>© 2026 Дарина Газизова. Все права защищены.</p>
+        <p>© 2026 Darina Gazizova. All rights reserved.</p>
       </div>
     </div>
   </footer>
